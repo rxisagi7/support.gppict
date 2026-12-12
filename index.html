@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="SUPPORT.GPPICT - Diploma ICT Learning Portal">
+  <title>SUPPORT.GPPICT | Learn Without Limits</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a class="logo" href="#" onclick="showPage('home')">
+    SUPPORT<span>.GPPICT</span>
+  </a>
+
+  <nav id="navigation">
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#semesters" onclick="showPage('home')">Semesters</a>
+    <a href="#about" onclick="showPage('home')">About</a>
+    <a href="#" onclick="showPage('feedback')">Feedback</a>
+  </nav>
+
+  <div class="nav-buttons" id="navButtons">
+    <button class="btn outline" onclick="showPage('login')">Sign in</button>
+    <button class="btn dark" onclick="showPage('register')">Get started</button>
+  </div>
+
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section id="home" class="page">
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">YOUR DIPLOMA ICT COMPANION</span>
+
+      <h1>
+        Learn smarter.<br>
+        <span>Achieve more.</span>
+      </h1>
+
+      <p>
+        Everything you need for your Diploma ICT journey.
+        Notes, previous-year papers, important questions,
+        flowcharts and much more.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn dark large"
+          onclick="document.getElementById('semesters').scrollIntoView({behavior:'smooth'})">
+          Explore semesters →
+        </button>
+
+        <button class="btn outline large" onclick="showPage('register')">
+          Create account
+        </button>
+      </div>
+
+      <div class="hero-note">MADE FOR DIPLOMA ICT STUDENTS</div>
+    </div>
+
+    <div class="hero-art">
+      <div class="study-card">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="book-icon">📚</div>
+        <h2>Your Study Space.</h2>
+        <p>All your academic resources in one place.</p>
+        <div class="line"></div>
+        <div class="study-item">📄 Previous Year Papers</div>
+        <div class="study-item">📘 Study Notes</div>
+        <div class="study-item">🔒 Top 25 Questions</div>
+        <div class="study-item">🔄 Flowcharts</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats container">
+    <div><strong>06</strong><span>Semesters</span></div>
+    <div><strong>05</strong><span>Semester 3 Subjects</span></div>
+    <div><strong>∞</strong><span>Learning Possibilities</span></div>
+  </section>
+
+  <section class="section container" id="semesters">
+    <div class="section-heading">
+      <span class="eyebrow">ACADEMIC RESOURCES</span>
+      <h2>Choose your semester.</h2>
+      <p>Select your semester to explore learning materials.</p>
+    </div>
+
+    <div class="semester-grid" id="semesterGrid"></div>
+  </section>
+
+  <section class="about-section section" id="about">
+    <div class="container about-content">
+      <span class="eyebrow">ABOUT SUPPORT.GPPICT</span>
+      <h2>Education belongs<br>to everyone.</h2>
+      <p>
+        A dedicated platform to help Diploma ICT students
+        access academic resources, prepare for examinations
+        and learn more effectively.
+      </p>
+    </div>
+  </section>
+
+</section>
+
+<!-- SEMESTER -->
+
+<section id="semester" class="page hidden section container">
+  <button class="back-btn" onclick="showPage('home')">← All semesters</button>
+  <span class="eyebrow">SEMESTER RESOURCES</span>
+  <h1 id="semesterHeading">Semester 3</h1>
+  <p id="semesterDescription">Select your subject.</p>
+  <div class="subject-grid" id="subjectGrid"></div>
+</section>
+
+<!-- SUBJECT -->
+
+<section id="subject" class="page hidden section container">
+  <button class="back-btn" onclick="showPage('semester')">← All subjects</button>
+  <span class="eyebrow" id="subjectEyebrow">SEMESTER 3</span>
+  <h1 id="subjectHeading">Digital Logic Design</h1>
+  <p>Choose a resource category.</p>
+  <div class="resource-grid" id="resourceGrid"></div>
+  <div id="documentArea" class="document-area hidden">
+    <h2 id="documentHeading">Available documents</h2>
+    <div id="documentList"></div>
+  </div>
+</section>
+
+<!-- LOGIN -->
+
+<section id="login" class="page hidden auth-section">
+  <div class="auth-card">
+    <button class="back-btn" onclick="showPage('home')">← Home</button>
+    <span class="eyebrow">WELCOME BACK</span>
+    <h1>Sign in.</h1>
+    <p>Access your learning resources.</p>
+
+    <form id="loginForm">
+      <label>Email address</label>
+      <input type="email" id="loginEmail" required>
+
+      <label>Password</label>
+      <input type="password" id="loginPassword" required>
+
+      <button class="btn dark full" type="submit">Sign in →</button>
+    </form>
+
+    <button class="link-btn" onclick="forgotPassword()">Forgot password?</button>
+    <p class="switch-text">
+      New student?
+      <a href="#" onclick="showPage('register')">Create account</a>
+    </p>
+  </div>
+</section>
+
+<!-- REGISTER -->
+
+<section id="register" class="page hidden auth-section">
+  <div class="auth-card">
+    <button class="back-btn" onclick="showPage('home')">← Home</button>
+    <span class="eyebrow">JOIN THE COMMUNITY</span>
+    <h1>Create account.</h1>
+    <p>Start your learning journey.</p>
+
+    <form id="registerForm">
+      <label>Full name</label>
+      <input type="text" id="registerName" maxlength="80" required>
+
+      <label>Email address</label>
+      <input type="email" id="registerEmail" required>
+
+      <label>Password (minimum 10 characters)</label>
+      <input type="password" id="registerPassword"
+        minlength="10" maxlength="72" required>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="acceptTerms" required>
+        I accept the Terms and Conditions.
+      </label>
+
+      <button class="btn dark full" type="submit">Create account →</button>
+    </form>
+
+    <p class="switch-text">
+      Already registered?
+      <a href="#" onclick="showPage('login')">Sign in</a>
+    </p>
+  </div>
+</section>
+
+<!-- FORGOT PASSWORD -->
+
+<section id="reset" class="page hidden auth-section">
+  <div class="auth-card">
+    <button class="back-btn" onclick="showPage('login')">← Back</button>
+    <span class="eyebrow">ACCOUNT RECOVERY</span>
+    <h1>Reset password.</h1>
+    <p>Enter your registered email address.</p>
+
+    <form id="resetForm">
+      <label>Email address</label>
+      <input type="email" id="resetEmail" required>
+
+      <label>New password</label>
+      <input type="password" id="resetPassword"
+        minlength="10" maxlength="72" required>
+
+      <button class="btn dark full" type="submit">Update password</button>
+    </form>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+
+<section id="feedback" class="page hidden section container">
+  <div class="feedback-card">
+    <span class="eyebrow">YOUR OPINION MATTERS</span>
+    <h1>Help us improve.</h1>
+    <p>Tell us about your experience with SUPPORT.GPPICT.</p>
+
+    <form id="feedbackForm">
+      <label>Rate your experience</label>
+      <select id="feedbackRating" required>
+        <option value="5">★★★★★ Excellent</option>
+        <option value="4">★★★★ Very good</option>
+        <option value="3">★★★ Good</option>
+        <option value="2">★★ Needs improvement</option>
+        <option value="1">★ Poor</option>
+      </select>
+
+      <label>Your feedback</label>
+      <textarea id="feedbackMessage" maxlength="1000"
+        placeholder="Write your suggestions..." required></textarea>
+
+      <button class="btn dark" type="submit">Submit feedback →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ADMIN -->
+
+<section id="admin" class="page hidden section container">
+  <div class="admin-heading">
+    <div>
+      <span class="eyebrow">ADMINISTRATION</span>
+      <h1>Admin dashboard.</h1>
+      <p>Manage and publish learning resources.</p>
+    </div>
+    <span class="admin-label">ADMIN</span>
+  </div>
+
+  <div class="admin-card">
+    <h2>Upload new resource</h2>
+
+    <form id="uploadForm">
+      <label>Document title</label>
+      <input id="uploadTitle" required maxlength="150">
+
+      <label>Description</label>
+      <textarea id="uploadDescription" maxlength="500"></textarea>
+
+      <label>Semester</label>
+      <select id="uploadSemester">
+        <option value="1">Semester 1</option>
+        <option value="2">Semester 2</option>
+        <option value="3" selected>Semester 3</option>
+        <option value="4">Semester 4</option>
+        <option value="5">Semester 5</option>
+        <option value="6">Semester 6</option>
+      </select>
+
+      <label>Subject</label>
+      <select id="uploadSubject"></select>
+
+      <label>Category</label>
+      <select id="uploadCategory">
+        <option>PYQ</option>
+        <option>Notes</option>
+        <option>Top 25</option>
+        <option>Flowcharts</option>
+        <option>Syllabus</option>
+      </select>
+
+      <label>Choose document</label>
+      <input type="file" id="uploadFile"
+        accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg"
+        required>
+
+      <button class="btn dark full" type="submit">Publish resource →</button>
+    </form>
+
+    <p class="storage-warning">
+      Demo storage: file size limited to 2 MB per upload.
+      Browser storage may fill up.
+    </p>
+  </div>
+
+  <div class="admin-card">
+    <h2>Published resources</h2>
+    <div id="adminDocumentList"></div>
+  </div>
+
+  <div class="admin-card">
+    <h2>Student feedback</h2>
+    <div id="adminFeedbackList"></div>
+  </div>
+
+  <div class="admin-card">
+    <h2>Local storage management</h2>
+    <p>Export or clear this browser's website data.</p>
+    <button class="btn outline" onclick="exportData()">Export backup</button>
+    <button class="btn danger" onclick="clearWebsiteData()">Clear all data</button>
+  </div>
+</section>
+
+<!-- TERMS -->
+
+<section id="terms" class="page hidden section container">
+  <span class="eyebrow">WEBSITE POLICY</span>
+  <h1>Terms and Conditions.</h1>
+
+  <div class="terms-content">
+    <h3>1. Educational purpose</h3>
+    <p>This platform is designed to provide learning resources to Diploma ICT students.</p>
+
+    <h3>2. User accounts</h3>
+    <p>Users should provide accurate details and keep their login credentials private.</p>
+
+    <h3>3. Documents and copyright</h3>
+    <p>Users and administrators must only upload and share materials they have permission to distribute.</p>
+
+    <h3>4. Downloads</h3>
+    <p>Downloads are available to signed-in students.</p>
+
+    <h3>5. Feedback</h3>
+    <p>Users must provide respectful and relevant feedback.</p>
+
+    <h3>6. Data storage</h3>
+    <p>This demonstration uses local browser storage. Data may be lost if browser storage is cleared.</p>
+
+    <h3>7. Security</h3>
+    <p>This demonstration does not provide production-grade authentication, access control or shared storage.</p>
+
+    <h3>8. Contact</h3>
+    <p>Contact the website administrator regarding website issues or content concerns.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div>
+      <a class="logo" href="#" onclick="showPage('home')">SUPPORT<span>.GPPICT</span></a>
+      <p>Your Diploma ICT learning companion.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('terms')">Terms & Conditions</a>
+      <a href="#" onclick="showPage('feedback')">Feedback</a>
+    </div>
+
+    <div class="credit">
+      <span>DESIGNED FOR DIPLOMA ICT</span>
+      <strong>MADE BY ICT004</strong>
+      <small>© 2026 SUPPORT.GPPICT</small>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
