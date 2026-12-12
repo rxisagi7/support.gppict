@@ -4,164 +4,233 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f5f7">
-  <title>SUPPORT.GPPICT | Diploma ICT</title>
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="SUPPORT.GPPICT — Study resources for Diploma ICT Semester 3 students.">
+  <title>SUPPORT.GPPICT — Your Study Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="navbar">
-  <a href="#" class="logo">SUPPORT<span>.GPPICT</span></a>
-  <button class="menu-btn" id="menuBtn">☰</button>
-  <nav id="navLinks">
+<header class="site-header">
+  <a class="brand" href="#home">
+    <span class="brand-mark">S</span>
+    <span>SUPPORT<span class="brand-dot">.</span>GPPICT</span>
+  </a>
+
+  <nav class="desktop-nav">
     <a href="#home">Home</a>
-    <a href="#semesters">Semesters</a>
-    <a href="#about">About</a>
+    <a href="#subjects">Subjects</a>
+    <a href="#how-it-works">How it works</a>
     <a href="#contact">Contact</a>
-    <button id="loginNav" class="nav-login">Login</button>
   </nav>
+
+  <a class="header-cta" href="#subjects">Explore resources <span>↗</span></a>
+  <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
 </header>
+
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#home">Home</a>
+  <a href="#subjects">Subjects</a>
+  <a href="#how-it-works">How it works</a>
+  <a href="#contact">Contact</a>
+</nav>
 
 <main>
   <section class="hero" id="home">
+    <div class="hero-glow glow-one"></div>
+    <div class="hero-glow glow-two"></div>
+
     <div class="hero-content">
-      <span class="eyebrow">YOUR STUDY PARTNER</span>
-      <h1>Study smarter.<br><span>Score better.</span></h1>
-      <p>Notes, previous year papers, important questions and flowcharts for Diploma ICT students.</p>
-      <a href="#semesters" class="primary-btn">Explore Semesters →</a>
+      <div class="announcement">
+        <span class="announcement-dot"></span>
+        DIPLOMA ICT · SEMESTER 03
+      </div>
+
+      <h1>Your semester.<br> Your resources.<br><span>Your success.</span></h1>
+
+      <p class="hero-description">
+        A focused study space for Diploma ICT students.
+        Find notes, previous year questions, flowcharts and
+        carefully organised exam preparation material.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#subjects" class="button button-primary">Explore subjects <span>→</span></a>
+        <a href="#how-it-works" class="button button-secondary">How it works</a>
+      </div>
+
+      <div class="hero-proof">
+        <div class="proof-icon">✦</div>
+        <span>Made for Diploma ICT students</span>
+      </div>
     </div>
-    <div class="hero-art">
-      <div class="hero-card">
-        <span>📚</span>
-        <h3>Your learning space</h3>
-        <p>Everything you need in one place.</p>
-        <div class="mini-stats">
-          <div><strong>06</strong><small>Semesters</small></div>
-          <div><strong>24/7</strong><small>Access</small></div>
+
+    <div class="hero-visual" aria-label="Study resources illustration">
+      <div class="visual-orbit orbit-one"></div>
+      <div class="visual-orbit orbit-two"></div>
+      <div class="visual-card main-visual-card">
+        <div class="visual-card-top">
+          <span class="tiny-label">YOUR STUDY SPACE</span>
+          <span class="live-indicator">● READY</span>
         </div>
+        <div class="visual-symbol">✦</div>
+        <h2>Semester 03</h2>
+        <p>Everything organised in one place.</p>
+        <div class="visual-divider"></div>
+        <div class="visual-subjects">
+          <span>DLD</span><span>JP</span><span>DSA</span><span>CN</span><span>PEC</span>
+        </div>
+        <div class="visual-bottom">
+          <span>5 SUBJECTS</span>
+          <span>EXPLORE →</span>
+        </div>
+      </div>
+      <div class="floating-note note-top">
+        <span class="floating-icon">📘</span>
+        <span><strong>Study notes</strong><small>Free resources</small></span>
+      </div>
+      <div class="floating-note note-bottom">
+        <span class="floating-icon">🔐</span>
+        <span><strong>Top 25</strong><small>₹10 per subject</small></span>
       </div>
     </div>
   </section>
 
-  <section class="section" id="semesters">
-    <div class="section-heading">
-      <span class="eyebrow">ACADEMIC RESOURCES</span>
-      <h2>Choose your semester.</h2>
-      <p>Select your semester to explore study material.</p>
-    </div>
-    <div class="semester-grid" id="semesterGrid"></div>
+  <section class="trust-strip">
+    <div><strong>01</strong><span>Semester</span></div>
+    <div><strong>05</strong><span>Subjects</span></div>
+    <div><strong>04</strong><span>Resource categories</span></div>
+    <div><strong>₹10</strong><span>Top 25 per subject</span></div>
   </section>
 
-  <section class="section resource-section hidden" id="subjectsSection">
-    <button class="back-btn" id="backSemesters">← All semesters</button>
+  <section class="subjects-section section-wrap" id="subjects">
     <div class="section-heading">
-      <span class="eyebrow" id="semesterEyebrow">SEMESTER</span>
-      <h2 id="semesterTitle">Choose a subject.</h2>
-      <p>Explore your subject-wise study material.</p>
+      <div>
+        <span class="section-kicker">YOUR LEARNING HUB</span>
+        <h2>Choose your subject<span class="heading-period">.</span></h2>
+        <p>Pick a subject to access its study resources.</p>
+      </div>
+      <div class="semester-pill"><span></span> SEMESTER 03</div>
     </div>
+
     <div class="subject-grid" id="subjectGrid"></div>
   </section>
 
-  <section class="section resource-section hidden" id="resourcesSection">
-    <button class="back-btn" id="backSubjects">← All subjects</button>
-    <div class="section-heading">
-      <span class="eyebrow" id="subjectEyebrow">SUBJECT</span>
-      <h2 id="resourceTitle">Study resources.</h2>
+  <section class="resource-section section-wrap" id="resources">
+    <div class="resource-header">
+      <button class="back-link" id="backToSubjects">← All subjects</button>
+      <div class="resource-title-row">
+        <div>
+          <span class="section-kicker" id="resourceKicker">SEMESTER 03</span>
+          <h2 id="resourceHeading">Subject resources<span class="heading-period">.</span></h2>
+          <p id="resourceSubheading">Choose a category to get started.</p>
+        </div>
+        <div class="subject-badge" id="activeSubjectBadge">DLD</div>
+      </div>
     </div>
 
-    <div class="tabs" id="resourceTabs">
-      <button class="tab active" data-type="PYQ">PYQ</button>
-      <button class="tab" data-type="Notes">Notes</button>
-      <button class="tab" data-type="Top 25">Top 25</button>
-      <button class="tab" data-type="Flowcharts">Flowcharts</button>
+    <div class="resource-tabs" id="resourceTabs">
+      <button class="resource-tab active" data-category="PYQ">
+        <span>▤</span> PYQ <small>Free</small>
+      </button>
+      <button class="resource-tab" data-category="Notes">
+        <span>▧</span> Notes <small>Free</small>
+      </button>
+      <button class="resource-tab" data-category="Top 25">
+        <span>✦</span> Top 25 <small>Paid</small>
+      </button>
+      <button class="resource-tab" data-category="Flowcharts">
+        <span>◇</span> Flowcharts <small>Free</small>
+      </button>
     </div>
-    <div id="resourceList" class="resource-list"></div>
+
+    <div id="top25Gate" class="top25-gate hidden">
+      <div class="gate-icon">🔐</div>
+      <div class="gate-copy">
+        <span class="section-kicker">PREMIUM STUDY MATERIAL</span>
+        <h3>Unlock all 25 answers.</h3>
+        <p>Get the complete Top 25 question-and-answer set for this subject.</p>
+      </div>
+      <div class="gate-price">
+        <strong>₹10</strong>
+        <span>one-time / subject</span>
+      </div>
+      <div class="gate-form">
+        <label for="accessCode">Have an access or coupon code?</label>
+        <div class="code-input-row">
+          <input id="accessCode" type="text" placeholder="Enter your code" autocomplete="off">
+          <button class="button button-primary" id="unlockButton">Unlock</button>
+        </div>
+        <p class="gate-message" id="gateMessage" aria-live="polite"></p>
+        <p class="gate-note">After payment, request your subject access code from the site administrator. Valid promotional codes can also unlock access.</p>
+      </div>
+    </div>
+
+    <div class="resource-list" id="resourceList"></div>
   </section>
 
-  <section class="section about-section" id="about">
-    <span class="eyebrow">ABOUT SUPPORT.GPPICT</span>
-    <h2>Learning made simpler.</h2>
-    <p>SUPPORT.GPPICT is a student-focused platform designed to organise Diploma ICT study resources in one convenient place.</p>
+  <section class="how-section" id="how-it-works">
+    <div class="section-wrap">
+      <div class="section-heading centered-heading">
+        <span class="section-kicker">SIMPLE BY DESIGN</span>
+        <h2>How it works<span class="heading-period">.</span></h2>
+        <p>Find your material in just a few steps.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-number">01</span>
+          <div class="step-icon">▦</div>
+          <h3>Choose a subject</h3>
+          <p>Select DLD, JP, DSA, CN or PEC from Semester 3.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">02</span>
+          <div class="step-icon">▤</div>
+          <h3>Choose a resource</h3>
+          <p>Explore free PYQs, notes and flowcharts.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">03</span>
+          <div class="step-icon">✦</div>
+          <h3>Unlock Top 25</h3>
+          <p>Use a valid subject access code to view all 25 answers.</p>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <section class="section contact-section" id="contact">
-    <span class="eyebrow">WE ARE HERE TO HELP</span>
-    <h2>Contact us.</h2>
-    <p>Found a bug or have a suggestion? Send us a message.</p>
-    <a class="primary-btn" href="https://wa.me/919313025584" target="_blank" rel="noopener">WhatsApp Support ↗</a>
+  <section class="contact-section section-wrap" id="contact">
+    <div class="contact-card">
+      <div>
+        <span class="section-kicker">NEED HELP?</span>
+        <h2>Let's make learning better<span class="heading-period">.</span></h2>
+        <p>Report a website issue or share a suggestion with us.</p>
+      </div>
+      <a class="button button-light" href="https://wa.me/919313025584" target="_blank" rel="noopener noreferrer">
+        Contact on WhatsApp ↗
+      </a>
+    </div>
   </section>
 </main>
 
-<footer>
-  <a class="logo" href="#">SUPPORT<span>.GPPICT</span></a>
-  <p>Made for Diploma ICT students.</p>
-  <p class="credit">MADE BY ICT004</p>
-  <p class="copyright">© 2026 SUPPORT.GPPICT. All rights reserved.</p>
+<footer class="site-footer">
+  <a class="brand footer-brand" href="#home">
+    <span class="brand-mark">S</span>
+    <span>SUPPORT<span class="brand-dot">.</span>GPPICT</span>
+  </a>
+  <p>One place for your Semester 3 study resources.</p>
+  <div class="footer-bottom">
+    <span>© 2026 SUPPORT.GPPICT</span>
+    <span class="creator-credit">MADE BY ICT004</span>
+    <a href="#home">Back to top ↑</a>
+  </div>
 </footer>
 
-<!-- Login / Register -->
-<div class="modal hidden" id="authModal">
-  <div class="modal-card">
-    <button class="close-btn" data-close="authModal">×</button>
-    <span class="eyebrow">WELCOME</span>
-    <h2 id="authTitle">Login</h2>
-    <form id="authForm">
-      <input id="authName" type="text" placeholder="Full name" class="hidden">
-      <input id="authEmail" type="email" placeholder="Email address" required>
-      <input id="authPassword" type="password" placeholder="Password" required>
-      <button class="primary-btn full-btn" type="submit">Continue</button>
-    </form>
-    <p id="authMessage" class="message"></p>
-    <button class="text-btn" id="toggleAuth">Create an account</button>
-  </div>
-</div>
-
-<!-- Top 25 payment -->
-<div class="modal hidden" id="paymentModal">
-  <div class="modal-card">
-    <button class="close-btn" data-close="paymentModal">×</button>
-    <span class="eyebrow">TOP 25 ANSWERS</span>
-    <h2>Unlock your answers.</h2>
-    <p>Top 25 questions are free. Detailed answers require a paid unlock.</p>
-    <div class="price">₹<span id="priceDisplay">49</span></div>
-    <p class="muted">Payment must be verified by the site administrator before access is granted.</p>
-    <button class="primary-btn full-btn" id="requestPayment">Request access</button>
-    <p id="paymentMessage" class="message"></p>
-  </div>
-</div>
-
-<!-- Admin -->
-<div class="modal hidden" id="adminModal">
-  <div class="modal-card admin-card">
-    <button class="close-btn" data-close="adminModal">×</button>
-    <span class="eyebrow">ADMIN PANEL</span>
-    <h2>Manage resources.</h2>
-
-    <form id="resourceForm">
-      <select id="adminSemester" required>
-        <option value="3">Semester 3</option>
-      </select>
-      <select id="adminSubject" required>
-        <option>DLD</option><option>JP</option><option>DSA</option>
-        <option>CN</option><option>PEC</option>
-      </select>
-      <select id="adminType" required>
-        <option>PYQ</option><option>Notes</option>
-        <option>Top 25</option><option>Flowcharts</option>
-      </select>
-      <input id="resourceName" placeholder="Resource title" required>
-      <textarea id="resourceContent" placeholder="Enter question, answer or study material..." required></textarea>
-      <textarea id="resourceAnswer" placeholder="Top 25 answer (optional)"></textarea>
-      <button class="primary-btn full-btn">Add resource</button>
-    </form>
-
-    <h3>Payment requests</h3>
-    <div id="paymentRequests"></div>
-
-    <h3>Existing resources</h3>
-    <div id="adminResourceList"></div>
-  </div>
-</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="script.js"></script>
 </body>
