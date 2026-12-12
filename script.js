@@ -1,458 +1,380 @@
 
-const PRICE = 49;
+"use strict";
 
-const SUBJECTS = {
-  1: [],
-  2: [],
-  3: ["DLD", "JP", "DSA", "CN", "PEC"],
-  4: [],
-  5: [],
-  6: []
+/*
+  SUPPORT.GPPICT — SEMESTER 3
+
+  PRICE: ₹10 per subject.
+
+  IMPORTANT:
+  This is a front-end prototype. Codes written here are visible
+  to anyone who inspects the JavaScript. Do not use this code-only
+  system to protect valuable paid content on a public website.
+
+  Add your real study material in the RESOURCES object below.
+*/
+
+const PRICE_PER_SUBJECT = 10;
+
+const SUBJECTS = [
+  { id: "DLD", name: "Digital Logic Design", short: "DLD", icon: "⌘" },
+  { id: "JP", name: "Java Programming", short: "JP", icon: "{ }" },
+  { id: "DSA", name: "Data Structures & Algorithms", short: "DSA", icon: "⌘" },
+  { id: "CN", name: "Computer Networks", short: "CN", icon: "◎" },
+  {
+    id: "PEC",
+    name: "Principles of Electronics Communication",
+    short: "PEC",
+    icon: "⌁"
+  }
+];
+
+/*
+  Add access codes after arranging payment manually.
+
+  Example:
+  DLD: "DLD-AB12-CD34"
+
+  These codes are NOT secure while stored in this file.
+*/
+const ACCESS_CODES = {
+  DLD: "",
+  JP: "",
+  DSA: "",
+  CN: "",
+  PEC: ""
 };
 
-const $ = id => document.getElementById(id);
+/*
+  Coupon codes unlock only the subject specified.
+  Example:
+  "DLD-FREE": { subject: "DLD" }
 
-const getData = key => {
-  try {
-    return JSON.parse(localStorage.getItem(key)) || [];
-  } catch {
-    return [];
+  Replace the examples with your own private codes.
+  Do not publish active codes in a public website.
+*/
+const COUPON_CODES = {
+  // "YOUR-DLD-COUPON": { subject: "DLD" },
+  // "YOUR-JP-COUPON": { subject: "JP" },
+  // "YOUR-ALL-COUPON": { subject: "ALL" }
+};
+
+/*
+  Add your actual study material here.
+
+  Resource format:
+  {
+    title: "Question title",
+    content: "Question or resource content",
+    answer: "Detailed answer (Top 25 only)"
+  }
+
+  Do not use invented questions as real GTU predictions.
+  Add questions and answers that you have checked.
+*/
+
+const RESOURCES = {
+  DLD: {
+    PYQ: [],
+    Notes: [],
+    Flowcharts: [],
+    Top25: []
+  },
+
+  JP: {
+    PYQ: [],
+    Notes: [],
+    Flowcharts: [],
+    Top25: []
+  },
+
+  DSA: {
+    PYQ: [],
+    Notes: [],
+    Flowcharts: [],
+    Top25: []
+  },
+
+  CN: {
+    PYQ: [],
+    Notes: [],
+    Flowcharts: [],
+    Top25: []
+  },
+
+  PEC: {
+    PYQ: [],
+    Notes: [],
+    Flowcharts: [],
+    Top25: []
   }
 };
 
-const saveData = (key, data) =>
-  localStorage.setItem(key, JSON.stringify(data));
+const state = {
+  subject: null,
+  category: "PYQ",
+  unlocked: new Set()
+};
 
-let currentUser = JSON.parse(localStorage.getItem("sg_user") || "null");
-let selectedSemester = 3;
-let selectedSubject = "DLD";
-let selectedType = "PYQ";
-let authMode = "login";
+const elements = {
+  subjectGrid: document.getElementById("subjectGrid"),
+  resourceSection: document.getElementById("resources"),
+  resourceHeading: document.getElementById("resourceHeading"),
+  resourceKicker: document.getElementById("resourceKicker"),
+  resourceSubheading: document.getElementById("resourceSubheading"),
+  subjectBadge: document.getElementById("activeSubjectBadge"),
+  resourceList: document.getElementById("resourceList"),
+  top25Gate: document.getElementById("top25Gate"),
+  accessCode: document.getElementById("accessCode"),
+  unlockButton: document.getElementById("unlockButton"),
+  gateMessage: document.getElementById("gateMessage"),
+  tabs: document.getElementById("resourceTabs"),
+  backButton: document.getElementById("backToSubjects"),
+  mobileMenu: document.getElementById("mobileMenu"),
+  mobileNav: document.getElementById("mobileNav"),
+  toast: document.getElementById("toast")
+};
 
-function openModal(id) {
-  $(id).classList.remove("hidden");
+function showToast(message) {
+  elements.toast.textContent = message;
+  elements.toast.classList.add("show");
+
+  window.clearTimeout(showToast.timer);
+  showToast.timer = window.setTimeout(() => {
+    elements.toast.classList.remove("show");
+  }, 2600);
 }
 
-function closeModal(id) {
-  $(id).classList.add("hidden");
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+
+  return element;
 }
 
-document.querySelectorAll("[data-close]").forEach(button => {
-  button.addEventListener("click", () => closeModal(button.dataset.close));
-});
+function renderSubjects() {
+  elements.subjectGrid.replaceChildren();
 
-$("menuBtn").addEventListener("click", () =>
-  $("navLinks").classList.toggle("open")
-);
+  SUBJECTS.forEach(subject => {
+    const card = createElement("button", "subject-card");
+    card.type = "button";
+    card.setAttribute("aria-label", `Open ${subject.name}`);
 
-$("loginNav").addEventListener("click", () => {
-  if (currentUser) {
-    if (currentUser.role === "admin") {
-      renderAdmin();
-      openModal("adminModal");
-    } else {
-      logout();
-    }
-  } else {
-    openAuth();
-  }
-});
+    const top = createElement("div", "subject-card-top");
+    const symbol = createElement("span", "subject-symbol", subject.icon);
+    const arrow = createElement("span", "subject-arrow", "↗");
 
-function updateLoginButton() {
-  $("loginNav").textContent = currentUser
-    ? currentUser.role === "admin" ? "Admin Panel" : "Logout"
-    : "Login";
-}
+    top.append(symbol, arrow);
 
-function openAuth() {
-  authMode = "login";
-  $("authTitle").textContent = "Login";
-  $("authName").classList.add("hidden");
-  $("toggleAuth").textContent = "Create an account";
-  $("authMessage").textContent = "";
-  openModal("authModal");
-}
-
-$("toggleAuth").addEventListener("click", () => {
-  authMode = authMode === "login" ? "register" : "login";
-  $("authTitle").textContent = authMode === "login" ? "Login" : "Create account";
-  $("authName").classList.toggle("hidden", authMode === "login");
-  $("toggleAuth").textContent =
-    authMode === "login" ? "Create an account" : "Already registered? Login";
-});
-
-async function hashPassword(password) {
-  if (!window.crypto?.subtle) {
-    throw new Error("Secure password hashing requires HTTPS or localhost.");
-  }
-
-  const bytes = new TextEncoder().encode(password);
-  const hash = await crypto.subtle.digest("SHA-256", bytes);
-
-  return Array.from(new Uint8Array(hash))
-    .map(byte => byte.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-$("authForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const email = $("authEmail").value.trim().toLowerCase();
-  const password = $("authPassword").value;
-
-  try {
-    const hashed = await hashPassword(password);
-
-    if (authMode === "register") {
-      const users = getData("sg_users");
-
-      if (users.some(user => user.email === email)) {
-        $("authMessage").textContent = "Account already exists.";
-        return;
-      }
-
-      users.push({
-        name: $("authName").value.trim(),
-        email,
-        password: hashed,
-        role: "student"
-      });
-
-      saveData("sg_users", users);
-      $("authMessage").textContent = "Account created. Please login.";
-      return;
-    }
-
-    const users = getData("sg_users");
-
-    const adminHash = await hashPassword("ICT004@Admin123");
-
-    let user = users.find(u =>
-      u.email === email && u.password === hashed
+    const title = createElement("h3", "", subject.short);
+    const description = createElement("p", "", subject.name);
+    const price = createElement(
+      "span",
+      "subject-price",
+      `Top 25 answers · ₹${PRICE_PER_SUBJECT}`
     );
 
-    if (email === "admin@support.gppict.com" && hashed === adminHash) {
-      user = {
-        name: "ICT004 Admin",
-        email,
-        role: "admin"
-      };
-    }
+    card.append(top, title, description, price);
 
-    if (!user) {
-      $("authMessage").textContent = "Incorrect email or password.";
-      return;
-    }
+    card.addEventListener("click", () => openSubject(subject.id));
 
-    currentUser = user;
-    localStorage.setItem("sg_user", JSON.stringify(currentUser));
-    closeModal("authModal");
-    updateLoginButton();
-
-    if (currentUser.role === "admin") {
-      renderAdmin();
-      openModal("adminModal");
-    }
-  } catch (error) {
-    $("authMessage").textContent = error.message;
-  }
-});
-
-function logout() {
-  currentUser = null;
-  localStorage.removeItem("sg_user");
-  updateLoginButton();
-}
-
-function renderSemesters() {
-  $("semesterGrid").innerHTML = "";
-
-  for (let i = 1; i <= 6; i++) {
-    const card = document.createElement("button");
-    card.className = "semester-card";
-    card.innerHTML = `
-      <div class="number">0${i}</div>
-      <h3>Semester ${i}</h3>
-      <p>Explore study resources →</p>
-    `;
-
-    card.addEventListener("click", () => openSemester(i));
-    $("semesterGrid").appendChild(card);
-  }
-}
-
-function openSemester(semester) {
-  selectedSemester = semester;
-
-  $("subjectsSection").classList.remove("hidden");
-  $("resourcesSection").classList.add("hidden");
-
-  $("semesterEyebrow").textContent = `SEMESTER ${semester}`;
-  $("semesterTitle").textContent = `Semester ${semester} subjects`;
-
-  $("subjectGrid").innerHTML = "";
-
-  const subjects = SUBJECTS[semester];
-
-  if (!subjects.length) {
-    $("subjectGrid").innerHTML = `
-      <div class="resource-item">
-        <h3>Subjects coming soon</h3>
-        <p>Study material for this semester will be added soon.</p>
-      </div>`;
-  }
-
-  subjects.forEach(subject => {
-    const card = document.createElement("button");
-    card.className = "subject-card";
-    card.innerHTML = `
-      <div class="subject-icon">📘</div>
-      <h3>${subject}</h3>
-      <p>Open subject resources →</p>
-    `;
-    card.addEventListener("click", () => openSubject(subject));
-    $("subjectGrid").appendChild(card);
+    elements.subjectGrid.appendChild(card);
   });
-
-  $("subjectsSection").scrollIntoView({ behavior: "smooth" });
 }
 
-function openSubject(subject) {
-  selectedSubject = subject;
+function openSubject(subjectId) {
+  const subject = SUBJECTS.find(item => item.id === subjectId);
 
-  $("resourcesSection").classList.remove("hidden");
-  $("subjectEyebrow").textContent =
-    `SEMESTER ${selectedSemester} • ${subject}`;
+  if (!subject) return;
 
-  $("resourceTitle").textContent = `${subject} resources`;
+  state.subject = subjectId;
+  state.category = "PYQ";
 
-  $("resourcesSection").scrollIntoView({ behavior: "smooth" });
-  showResources("PYQ");
+  elements.resourceHeading.textContent = `${subject.name}`;
+  elements.resourceKicker.textContent = "SEMESTER 03 · SUBJECT RESOURCES";
+  elements.resourceSubheading.textContent =
+    "Choose a category to explore your study material.";
+  elements.subjectBadge.textContent = subject.short;
+
+  elements.resourceSection.classList.add("visible");
+
+  renderResources();
+
+  elements.resourceSection.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
-$("backSemesters").addEventListener("click", () => {
-  $("subjectsSection").classList.add("hidden");
-  $("resourcesSection").classList.add("hidden");
-  $("semesters").scrollIntoView({ behavior: "smooth" });
-});
+function isUnlocked(subjectId) {
+  return state.unlocked.has(subjectId);
+}
 
-$("backSubjects").addEventListener("click", () => {
-  $("resourcesSection").classList.add("hidden");
-  $("subjectsSection").scrollIntoView({ behavior: "smooth" });
-});
+function setActiveTab(category) {
+  document.querySelectorAll(".resource-tab").forEach(tab => {
+    const active = tab.dataset.category === category;
 
-$("resourceTabs").addEventListener("click", event => {
-  const button = event.target.closest(".tab");
-  if (!button) return;
-  showResources(button.dataset.type);
-});
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-pressed", String(active));
+  });
+}
 
-function showResources(type) {
-  selectedType = type;
+function renderResources() {
+  if (!state.subject) return;
 
-  document.querySelectorAll(".tab").forEach(tab =>
-    tab.classList.toggle("active", tab.dataset.type === type)
+  setActiveTab(state.category);
+
+  const isTop25 = state.category === "Top 25";
+  const unlocked = isUnlocked(state.subject);
+
+  elements.top25Gate.classList.toggle(
+    "hidden",
+    !isTop25 || unlocked
   );
 
-  const resources = getData("sg_resources").filter(item =>
-    item.semester === selectedSemester &&
-    item.subject === selectedSubject &&
-    item.type === type
-  );
+  elements.gateMessage.textContent = "";
+  elements.accessCode.value = "";
 
-  $("resourceList").innerHTML = "";
-
-  if (!resources.length) {
-    $("resourceList").innerHTML = `
-      <div class="resource-item">
-        <h3>No resources added yet.</h3>
-        <p>Study material will appear here when the admin adds it.</p>
-      </div>`;
+  if (isTop25 && !unlocked) {
+    elements.resourceList.replaceChildren();
     return;
   }
 
-  resources.forEach(resource => {
-    const card = document.createElement("article");
-    card.className = "resource-item";
+  const categoryKey =
+    state.category === "Top 25" ? "Top25" : state.category;
 
-    const heading = document.createElement("h3");
-    heading.textContent = resource.title;
+  const items = RESOURCES[state.subject]?.[categoryKey] || [];
 
-    const content = document.createElement("p");
-    content.textContent = resource.content;
+  elements.resourceList.replaceChildren();
 
-    card.append(heading, content);
+  if (!items.length) {
+    const empty = createElement("div", "empty-state");
+    const icon = createElement("span", "", "✧");
+    const title = createElement("h3", "", "Study material coming soon");
+    const description = createElement(
+      "p",
+      "",
+      "This section is ready. Resources will appear here once they are added."
+    );
 
-    if (type === "Top 25" && resource.answer) {
-      const answerBox = document.createElement("div");
-      answerBox.className = "locked-answer";
+    empty.append(icon, title, description);
+    elements.resourceList.appendChild(empty);
+    return;
+  }
 
-      const answer = document.createElement("p");
+  items.forEach((item, index) => {
+    const card = createElement("article", "resource-item");
 
-      if (hasPaidAccess()) {
-        answer.textContent = "Answer: " + resource.answer;
-      } else {
-        answer.textContent = "🔒 Detailed answer is locked.";
-        const button = document.createElement("button");
-        button.className = "primary-btn";
-        button.textContent = "Unlock Top 25 Answers";
-        button.addEventListener("click", () => {
-          if (!currentUser) {
-            openAuth();
-            return;
-          }
-          openModal("paymentModal");
-        });
-        answerBox.append(answer, button);
-      }
+    const number = createElement(
+      "span",
+      "question-number",
+      state.category === "Top 25"
+        ? `QUESTION ${String(index + 1).padStart(2, "0")}`
+        : state.category.toUpperCase()
+    );
 
+    const title = createElement("h3", "", item.title || `Resource ${index + 1}`);
+    const content = createElement("p", "", item.content || "");
+
+    card.append(number, title, content);
+
+    if (state.category === "Top 25" && item.answer) {
+      const answerBox = createElement("div", "answer-block");
+      const answerLabel = createElement("strong", "", "ANSWER");
+      const answerText = createElement("p", "", item.answer);
+
+      answerBox.append(answerLabel, answerText);
       card.appendChild(answerBox);
     }
 
-    $("resourceList").appendChild(card);
+    elements.resourceList.appendChild(card);
   });
 }
 
-function hasPaidAccess() {
-  if (!currentUser) return false;
+function unlockCurrentSubject() {
+  const subjectId = state.subject;
 
-  return getData("sg_payments").some(request =>
-    request.email === currentUser.email &&
-    request.status === "approved"
-  );
+  if (!subjectId) {
+    elements.gateMessage.textContent = "Please select a subject first.";
+    return;
+  }
+
+  const enteredCode = elements.accessCode.value
+    .trim()
+    .toUpperCase();
+
+  if (!enteredCode) {
+    elements.gateMessage.textContent = "Enter your access or coupon code.";
+    return;
+  }
+
+  const subjectCode = String(ACCESS_CODES[subjectId] || "")
+    .trim()
+    .toUpperCase();
+
+  const coupon = COUPON_CODES[enteredCode];
+
+  const validSubjectCode =
+    subjectCode.length > 0 && enteredCode === subjectCode;
+
+  const validCoupon =
+    coupon &&
+    (coupon.subject === subjectId || coupon.subject === "ALL");
+
+  if (validSubjectCode || validCoupon) {
+    state.unlocked.add(subjectId);
+    elements.gateMessage.textContent = "Access unlocked for this subject.";
+    showToast(`${subjectId} Top 25 unlocked.`);
+    renderResources();
+    return;
+  }
+
+  elements.gateMessage.textContent =
+    "Invalid code for this subject. Please check your code and try again.";
 }
 
-$("priceDisplay").textContent = PRICE;
+function showSubjects() {
+  elements.resourceSection.classList.remove("visible");
 
-$("requestPayment").addEventListener("click", () => {
-  if (!currentUser) {
-    closeModal("paymentModal");
-    openAuth();
-    return;
-  }
-
-  const requests = getData("sg_payments");
-
-  const existing = requests.find(request =>
-    request.email === currentUser.email &&
-    request.status !== "rejected"
-  );
-
-  if (existing) {
-    $("paymentMessage").textContent =
-      `Your request status: ${existing.status}.`;
-    return;
-  }
-
-  requests.push({
-    id: Date.now(),
-    email: currentUser.email,
-    name: currentUser.name,
-    amount: PRICE,
-    status: "pending"
+  document.getElementById("subjects").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
   });
+}
 
-  saveData("sg_payments", requests);
+elements.tabs.addEventListener("click", event => {
+  const tab = event.target.closest(".resource-tab");
 
-  $("paymentMessage").textContent =
-    "Request submitted. Contact the administrator for payment instructions.";
+  if (!tab) return;
 
-  renderAdmin();
+  state.category = tab.dataset.category;
+  renderResources();
 });
 
-$("resourceForm").addEventListener("submit", event => {
-  event.preventDefault();
+elements.unlockButton.addEventListener("click", unlockCurrentSubject);
 
-  if (!currentUser || currentUser.role !== "admin") {
-    alert("Admin access required.");
-    return;
+elements.accessCode.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    unlockCurrentSubject();
   }
-
-  const resources = getData("sg_resources");
-
-  resources.push({
-    id: Date.now(),
-    semester: Number($("adminSemester").value),
-    subject: $("adminSubject").value,
-    type: $("adminType").value,
-    title: $("resourceName").value.trim(),
-    content: $("resourceContent").value.trim(),
-    answer: $("resourceAnswer").value.trim()
-  });
-
-  saveData("sg_resources", resources);
-  event.target.reset();
-
-  renderAdmin();
-  showResources(selectedType);
-  alert("Resource added successfully.");
 });
 
-function renderAdmin() {
-  const resources = getData("sg_resources");
-  const payments = getData("sg_payments");
+elements.backButton.addEventListener("click", showSubjects);
 
-  $("adminResourceList").innerHTML = "";
-  $("paymentRequests").innerHTML = "";
+elements.mobileMenu.addEventListener("click", () => {
+  const open = elements.mobileNav.classList.toggle("open");
+  elements.mobileMenu.setAttribute("aria-expanded", String(open));
+  elements.mobileMenu.textContent = open ? "×" : "☰";
+});
 
-  resources.forEach(resource => {
-    const row = document.createElement("div");
-    row.className = "admin-row";
-
-    const title = document.createElement("strong");
-    title.textContent =
-      `S${resource.semester} • ${resource.subject} • ${resource.title}`;
-
-    const remove = document.createElement("button");
-    remove.textContent = "Delete";
-    remove.addEventListener("click", () => {
-      saveData("sg_resources", getData("sg_resources").filter(
-        item => item.id !== resource.id
-      ));
-      renderAdmin();
-      showResources(selectedType);
-    });
-
-    row.append(title, document.createElement("br"), remove);
-    $("adminResourceList").appendChild(row);
+elements.mobileNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    elements.mobileNav.classList.remove("open");
+    elements.mobileMenu.textContent = "☰";
+    elements.mobileMenu.setAttribute("aria-expanded", "false");
   });
+});
 
-  payments.forEach(request => {
-    const row = document.createElement("div");
-    row.className = "admin-row";
-
-    const details = document.createElement("p");
-    details.textContent =
-      `${request.name} (${request.email}) • ₹${request.amount} • ${request.status}`;
-
-    row.appendChild(details);
-
-    if (request.status === "pending") {
-      const approve = document.createElement("button");
-      approve.textContent = "Approve";
-      approve.addEventListener("click", () => updatePayment(request.id, "approved"));
-
-      const reject = document.createElement("button");
-      reject.textContent = "Reject";
-      reject.addEventListener("click", () => updatePayment(request.id, "rejected"));
-
-      row.append(approve, reject);
-    }
-
-    $("paymentRequests").appendChild(row);
-  });
-}
-
-function updatePayment(id, status) {
-  const payments = getData("sg_payments").map(request =>
-    request.id === id ? { ...request, status } : request
-  );
-
-  saveData("sg_payments", payments);
-  renderAdmin();
-
-  if (currentUser) showResources(selectedType);
-}
-
-renderSemesters();
-updateLoginButton();
+renderSubjects();
