@@ -1,351 +1,458 @@
 
-:root {
-  --bg: #f5f5f7;
-  --white: #ffffff;
-  --text: #1d1d1f;
-  --muted: #6e6e73;
-  --blue: #0071e3;
-  --border: #e5e5e7;
-  --radius: 22px;
-}
+const PRICE = 49;
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+const SUBJECTS = {
+  1: [],
+  2: [],
+  3: ["DLD", "JP", "DSA", "CN", "PEC"],
+  4: [],
+  5: [],
+  6: []
+};
 
-html { scroll-behavior: smooth; }
+const $ = id => document.getElementById(id);
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  line-height: 1.6;
-}
-
-a { text-decoration: none; color: inherit; }
-
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 17px 8%;
-  background: rgba(255,255,255,.88);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
-}
-
-.logo {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-
-.logo span { color: var(--blue); }
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-nav a:hover { color: var(--blue); }
-
-.nav-login {
-  background: var(--blue);
-  color: white;
-  border: 0;
-  padding: 10px 19px;
-  border-radius: 30px;
-  cursor: pointer;
-}
-
-.menu-btn { display: none; }
-
-.hero {
-  min-height: 570px;
-  padding: 90px 10%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 50px;
-  background: radial-gradient(circle at 80% 40%, #dcecff, transparent 35%);
-}
-
-.hero-content { max-width: 570px; }
-
-.eyebrow {
-  color: var(--blue);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.hero h1 {
-  font-size: clamp(48px, 7vw, 76px);
-  line-height: 1.05;
-  letter-spacing: -4px;
-  margin: 20px 0;
-}
-
-.hero h1 span { color: var(--blue); }
-
-.hero p, .section-heading p, .contact-section p {
-  color: var(--muted);
-  max-width: 550px;
-}
-
-.primary-btn {
-  display: inline-block;
-  background: var(--blue);
-  color: white;
-  border: none;
-  padding: 14px 24px;
-  border-radius: 30px;
-  font-weight: 700;
-  margin-top: 25px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.primary-btn:hover { background: #005bb5; transform: translateY(-2px); }
-
-.hero-card {
-  background: white;
-  padding: 38px;
-  border-radius: 30px;
-  width: 310px;
-  box-shadow: 0 20px 70px #173d6815;
-}
-
-.hero-card > span { font-size: 50px; }
-.hero-card h3 { margin: 15px 0 5px; font-size: 23px; }
-.hero-card p { font-size: 14px; }
-
-.mini-stats {
-  display: flex;
-  gap: 35px;
-  margin-top: 30px;
-}
-
-.mini-stats div { display: flex; flex-direction: column; }
-.mini-stats strong { font-size: 24px; }
-.mini-stats small { color: var(--muted); }
-
-.section {
-  padding: 90px 9%;
-}
-
-.section-heading { margin-bottom: 35px; }
-.section-heading h2, .about-section h2, .contact-section h2 {
-  font-size: clamp(30px, 4vw, 46px);
-  letter-spacing: -2px;
-  margin: 10px 0;
-}
-
-.semester-grid, .subject-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.semester-card, .subject-card {
-  background: white;
-  padding: 30px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  cursor: pointer;
-  transition: .2s;
-}
-
-.semester-card:hover, .subject-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px #0000000c;
-  border-color: #b9d8ff;
-}
-
-.semester-card .number {
-  color: var(--blue);
-  font-size: 35px;
-  font-weight: 800;
-}
-
-.semester-card h3, .subject-card h3 { font-size: 20px; }
-.semester-card p, .subject-card p { color: var(--muted); font-size: 13px; }
-
-.subject-card { text-align: center; }
-.subject-card .subject-icon { font-size: 32px; }
-
-.resource-section { padding-top: 35px; }
-
-.hidden { display: none !important; }
-
-.back-btn, .text-btn {
-  border: 0;
-  background: transparent;
-  color: var(--blue);
-  font-weight: 700;
-  cursor: pointer;
-  margin-bottom: 25px;
-}
-
-.tabs {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 25px;
-}
-
-.tab {
-  padding: 11px 22px;
-  border-radius: 30px;
-  border: 1px solid var(--border);
-  background: white;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.tab.active { background: var(--text); color: white; }
-
-.resource-list { display: grid; gap: 14px; }
-
-.resource-item {
-  background: white;
-  padding: 22px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-}
-
-.resource-item h3 { margin-bottom: 8px; }
-.resource-item p { white-space: pre-wrap; overflow-wrap: anywhere; }
-.resource-item .muted { color: var(--muted); font-size: 13px; }
-
-.locked-answer {
-  margin-top: 14px;
-  padding: 16px;
-  background: #f1f6ff;
-  border-radius: 12px;
-}
-
-.about-section, .contact-section {
-  background: white;
-  text-align: center;
-}
-
-.about-section p, .contact-section p {
-  margin: auto;
-}
-
-footer {
-  padding: 40px 8%;
-  text-align: center;
-  color: var(--muted);
-}
-
-footer .logo { color: var(--text); }
-.credit { font-weight: 800; color: var(--blue); margin: 12px 0; }
-.copyright { font-size: 12px; }
-
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: #0008;
-  overflow-y: auto;
-}
-
-.modal-card {
-  background: white;
-  width: min(100%, 440px);
-  padding: 35px;
-  border-radius: 24px;
-  position: relative;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-
-.modal-card h2 { font-size: 30px; margin: 8px 0 20px; }
-.close-btn {
-  position: absolute;
-  right: 20px;
-  top: 15px;
-  border: none;
-  background: none;
-  font-size: 28px;
-  cursor: pointer;
-}
-
-input, textarea, select {
-  width: 100%;
-  padding: 13px;
-  margin: 8px 0;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  font: inherit;
-  background: white;
-}
-
-textarea { min-height: 100px; resize: vertical; }
-
-.full-btn { width: 100%; }
-
-.message { color: var(--blue); font-size: 13px; margin: 12px 0; }
-.price { font-size: 48px; font-weight: 800; margin: 15px 0; }
-.muted { color: var(--muted); font-size: 13px; }
-
-.admin-card { width: min(100%, 650px); }
-.admin-card h3 { margin-top: 25px; }
-
-.admin-row {
-  background: var(--bg);
-  border-radius: 12px;
-  padding: 13px;
-  margin: 8px 0;
-  overflow-wrap: anywhere;
-}
-
-.admin-row button {
-  margin: 7px 5px 0 0;
-  padding: 7px 12px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-@media(max-width: 750px) {
-  .navbar { padding: 15px 5%; }
-  .menu-btn {
-    display: block;
-    border: none;
-    background: none;
-    font-size: 24px;
+const getData = key => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || [];
+  } catch {
+    return [];
   }
-  nav {
-    display: none;
-    position: absolute;
-    top: 65px;
-    left: 0;
-    width: 100%;
-    background: white;
-    padding: 25px;
-    flex-direction: column;
-  }
-  nav.open { display: flex; }
-  .hero {
-    padding: 65px 7%;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .hero-card { width: 100%; }
-  .section { padding: 65px 6%; }
-  .semester-grid, .subject-grid { grid-template-columns: 1fr; }
+};
+
+const saveData = (key, data) =>
+  localStorage.setItem(key, JSON.stringify(data));
+
+let currentUser = JSON.parse(localStorage.getItem("sg_user") || "null");
+let selectedSemester = 3;
+let selectedSubject = "DLD";
+let selectedType = "PYQ";
+let authMode = "login";
+
+function openModal(id) {
+  $(id).classList.remove("hidden");
 }
+
+function closeModal(id) {
+  $(id).classList.add("hidden");
+}
+
+document.querySelectorAll("[data-close]").forEach(button => {
+  button.addEventListener("click", () => closeModal(button.dataset.close));
+});
+
+$("menuBtn").addEventListener("click", () =>
+  $("navLinks").classList.toggle("open")
+);
+
+$("loginNav").addEventListener("click", () => {
+  if (currentUser) {
+    if (currentUser.role === "admin") {
+      renderAdmin();
+      openModal("adminModal");
+    } else {
+      logout();
+    }
+  } else {
+    openAuth();
+  }
+});
+
+function updateLoginButton() {
+  $("loginNav").textContent = currentUser
+    ? currentUser.role === "admin" ? "Admin Panel" : "Logout"
+    : "Login";
+}
+
+function openAuth() {
+  authMode = "login";
+  $("authTitle").textContent = "Login";
+  $("authName").classList.add("hidden");
+  $("toggleAuth").textContent = "Create an account";
+  $("authMessage").textContent = "";
+  openModal("authModal");
+}
+
+$("toggleAuth").addEventListener("click", () => {
+  authMode = authMode === "login" ? "register" : "login";
+  $("authTitle").textContent = authMode === "login" ? "Login" : "Create account";
+  $("authName").classList.toggle("hidden", authMode === "login");
+  $("toggleAuth").textContent =
+    authMode === "login" ? "Create an account" : "Already registered? Login";
+});
+
+async function hashPassword(password) {
+  if (!window.crypto?.subtle) {
+    throw new Error("Secure password hashing requires HTTPS or localhost.");
+  }
+
+  const bytes = new TextEncoder().encode(password);
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+
+  return Array.from(new Uint8Array(hash))
+    .map(byte => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+$("authForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const email = $("authEmail").value.trim().toLowerCase();
+  const password = $("authPassword").value;
+
+  try {
+    const hashed = await hashPassword(password);
+
+    if (authMode === "register") {
+      const users = getData("sg_users");
+
+      if (users.some(user => user.email === email)) {
+        $("authMessage").textContent = "Account already exists.";
+        return;
+      }
+
+      users.push({
+        name: $("authName").value.trim(),
+        email,
+        password: hashed,
+        role: "student"
+      });
+
+      saveData("sg_users", users);
+      $("authMessage").textContent = "Account created. Please login.";
+      return;
+    }
+
+    const users = getData("sg_users");
+
+    const adminHash = await hashPassword("ICT004@Admin123");
+
+    let user = users.find(u =>
+      u.email === email && u.password === hashed
+    );
+
+    if (email === "admin@support.gppict.com" && hashed === adminHash) {
+      user = {
+        name: "ICT004 Admin",
+        email,
+        role: "admin"
+      };
+    }
+
+    if (!user) {
+      $("authMessage").textContent = "Incorrect email or password.";
+      return;
+    }
+
+    currentUser = user;
+    localStorage.setItem("sg_user", JSON.stringify(currentUser));
+    closeModal("authModal");
+    updateLoginButton();
+
+    if (currentUser.role === "admin") {
+      renderAdmin();
+      openModal("adminModal");
+    }
+  } catch (error) {
+    $("authMessage").textContent = error.message;
+  }
+});
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem("sg_user");
+  updateLoginButton();
+}
+
+function renderSemesters() {
+  $("semesterGrid").innerHTML = "";
+
+  for (let i = 1; i <= 6; i++) {
+    const card = document.createElement("button");
+    card.className = "semester-card";
+    card.innerHTML = `
+      <div class="number">0${i}</div>
+      <h3>Semester ${i}</h3>
+      <p>Explore study resources →</p>
+    `;
+
+    card.addEventListener("click", () => openSemester(i));
+    $("semesterGrid").appendChild(card);
+  }
+}
+
+function openSemester(semester) {
+  selectedSemester = semester;
+
+  $("subjectsSection").classList.remove("hidden");
+  $("resourcesSection").classList.add("hidden");
+
+  $("semesterEyebrow").textContent = `SEMESTER ${semester}`;
+  $("semesterTitle").textContent = `Semester ${semester} subjects`;
+
+  $("subjectGrid").innerHTML = "";
+
+  const subjects = SUBJECTS[semester];
+
+  if (!subjects.length) {
+    $("subjectGrid").innerHTML = `
+      <div class="resource-item">
+        <h3>Subjects coming soon</h3>
+        <p>Study material for this semester will be added soon.</p>
+      </div>`;
+  }
+
+  subjects.forEach(subject => {
+    const card = document.createElement("button");
+    card.className = "subject-card";
+    card.innerHTML = `
+      <div class="subject-icon">📘</div>
+      <h3>${subject}</h3>
+      <p>Open subject resources →</p>
+    `;
+    card.addEventListener("click", () => openSubject(subject));
+    $("subjectGrid").appendChild(card);
+  });
+
+  $("subjectsSection").scrollIntoView({ behavior: "smooth" });
+}
+
+function openSubject(subject) {
+  selectedSubject = subject;
+
+  $("resourcesSection").classList.remove("hidden");
+  $("subjectEyebrow").textContent =
+    `SEMESTER ${selectedSemester} • ${subject}`;
+
+  $("resourceTitle").textContent = `${subject} resources`;
+
+  $("resourcesSection").scrollIntoView({ behavior: "smooth" });
+  showResources("PYQ");
+}
+
+$("backSemesters").addEventListener("click", () => {
+  $("subjectsSection").classList.add("hidden");
+  $("resourcesSection").classList.add("hidden");
+  $("semesters").scrollIntoView({ behavior: "smooth" });
+});
+
+$("backSubjects").addEventListener("click", () => {
+  $("resourcesSection").classList.add("hidden");
+  $("subjectsSection").scrollIntoView({ behavior: "smooth" });
+});
+
+$("resourceTabs").addEventListener("click", event => {
+  const button = event.target.closest(".tab");
+  if (!button) return;
+  showResources(button.dataset.type);
+});
+
+function showResources(type) {
+  selectedType = type;
+
+  document.querySelectorAll(".tab").forEach(tab =>
+    tab.classList.toggle("active", tab.dataset.type === type)
+  );
+
+  const resources = getData("sg_resources").filter(item =>
+    item.semester === selectedSemester &&
+    item.subject === selectedSubject &&
+    item.type === type
+  );
+
+  $("resourceList").innerHTML = "";
+
+  if (!resources.length) {
+    $("resourceList").innerHTML = `
+      <div class="resource-item">
+        <h3>No resources added yet.</h3>
+        <p>Study material will appear here when the admin adds it.</p>
+      </div>`;
+    return;
+  }
+
+  resources.forEach(resource => {
+    const card = document.createElement("article");
+    card.className = "resource-item";
+
+    const heading = document.createElement("h3");
+    heading.textContent = resource.title;
+
+    const content = document.createElement("p");
+    content.textContent = resource.content;
+
+    card.append(heading, content);
+
+    if (type === "Top 25" && resource.answer) {
+      const answerBox = document.createElement("div");
+      answerBox.className = "locked-answer";
+
+      const answer = document.createElement("p");
+
+      if (hasPaidAccess()) {
+        answer.textContent = "Answer: " + resource.answer;
+      } else {
+        answer.textContent = "🔒 Detailed answer is locked.";
+        const button = document.createElement("button");
+        button.className = "primary-btn";
+        button.textContent = "Unlock Top 25 Answers";
+        button.addEventListener("click", () => {
+          if (!currentUser) {
+            openAuth();
+            return;
+          }
+          openModal("paymentModal");
+        });
+        answerBox.append(answer, button);
+      }
+
+      card.appendChild(answerBox);
+    }
+
+    $("resourceList").appendChild(card);
+  });
+}
+
+function hasPaidAccess() {
+  if (!currentUser) return false;
+
+  return getData("sg_payments").some(request =>
+    request.email === currentUser.email &&
+    request.status === "approved"
+  );
+}
+
+$("priceDisplay").textContent = PRICE;
+
+$("requestPayment").addEventListener("click", () => {
+  if (!currentUser) {
+    closeModal("paymentModal");
+    openAuth();
+    return;
+  }
+
+  const requests = getData("sg_payments");
+
+  const existing = requests.find(request =>
+    request.email === currentUser.email &&
+    request.status !== "rejected"
+  );
+
+  if (existing) {
+    $("paymentMessage").textContent =
+      `Your request status: ${existing.status}.`;
+    return;
+  }
+
+  requests.push({
+    id: Date.now(),
+    email: currentUser.email,
+    name: currentUser.name,
+    amount: PRICE,
+    status: "pending"
+  });
+
+  saveData("sg_payments", requests);
+
+  $("paymentMessage").textContent =
+    "Request submitted. Contact the administrator for payment instructions.";
+
+  renderAdmin();
+});
+
+$("resourceForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (!currentUser || currentUser.role !== "admin") {
+    alert("Admin access required.");
+    return;
+  }
+
+  const resources = getData("sg_resources");
+
+  resources.push({
+    id: Date.now(),
+    semester: Number($("adminSemester").value),
+    subject: $("adminSubject").value,
+    type: $("adminType").value,
+    title: $("resourceName").value.trim(),
+    content: $("resourceContent").value.trim(),
+    answer: $("resourceAnswer").value.trim()
+  });
+
+  saveData("sg_resources", resources);
+  event.target.reset();
+
+  renderAdmin();
+  showResources(selectedType);
+  alert("Resource added successfully.");
+});
+
+function renderAdmin() {
+  const resources = getData("sg_resources");
+  const payments = getData("sg_payments");
+
+  $("adminResourceList").innerHTML = "";
+  $("paymentRequests").innerHTML = "";
+
+  resources.forEach(resource => {
+    const row = document.createElement("div");
+    row.className = "admin-row";
+
+    const title = document.createElement("strong");
+    title.textContent =
+      `S${resource.semester} • ${resource.subject} • ${resource.title}`;
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.addEventListener("click", () => {
+      saveData("sg_resources", getData("sg_resources").filter(
+        item => item.id !== resource.id
+      ));
+      renderAdmin();
+      showResources(selectedType);
+    });
+
+    row.append(title, document.createElement("br"), remove);
+    $("adminResourceList").appendChild(row);
+  });
+
+  payments.forEach(request => {
+    const row = document.createElement("div");
+    row.className = "admin-row";
+
+    const details = document.createElement("p");
+    details.textContent =
+      `${request.name} (${request.email}) • ₹${request.amount} • ${request.status}`;
+
+    row.appendChild(details);
+
+    if (request.status === "pending") {
+      const approve = document.createElement("button");
+      approve.textContent = "Approve";
+      approve.addEventListener("click", () => updatePayment(request.id, "approved"));
+
+      const reject = document.createElement("button");
+      reject.textContent = "Reject";
+      reject.addEventListener("click", () => updatePayment(request.id, "rejected"));
+
+      row.append(approve, reject);
+    }
+
+    $("paymentRequests").appendChild(row);
+  });
+}
+
+function updatePayment(id, status) {
+  const payments = getData("sg_payments").map(request =>
+    request.id === id ? { ...request, status } : request
+  );
+
+  saveData("sg_payments", payments);
+  renderAdmin();
+
+  if (currentUser) showResources(selectedType);
+}
+
+renderSemesters();
+updateLoginButton();
